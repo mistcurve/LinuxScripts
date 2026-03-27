@@ -1,0 +1,5 @@
+#! /bin/bash
+# sets the brightness on this machine to a percentage value of max
+maxBright=$(cat /sys/class/backlight/intel_backlight/max_brightness)
+
+echo $(( $1 * ( $maxBright / 100 ))) > /sys/class/backlight/intel_backlight/brightness
